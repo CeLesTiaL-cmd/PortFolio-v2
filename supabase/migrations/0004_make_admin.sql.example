@@ -1,0 +1,11 @@
+-- =====================================================================
+-- 0004_make_admin.sql.example
+-- Run this ONCE, AFTER you created your user in Authentication -> Users.
+-- Replace the email with YOUR email, then run in the SQL Editor.
+-- =====================================================================
+insert into public.admin_users (user_id)
+select id from auth.users where email = 'YOUR_EMAIL_HERE'
+on conflict do nothing;
+
+-- Make sure the profile row exists (the dashboard edits this row)
+insert into public.profile (id) values (1) on conflict do nothing;
