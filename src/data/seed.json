@@ -1,0 +1,1096 @@
+{
+ "profile": {
+  "name": "Anik Biswas",
+  "location": "Chattogram, Bangladesh",
+  "portrait": "images/anik.webp",
+  "roles": {
+   "en": [
+    "Full-stack Developer",
+    "Competitive Programmer",
+    "Computer Science Student"
+   ],
+   "bn": [
+    "ফুল-স্ট্যাক ডেভেলপার",
+    "প্রতিযোগিতামূলক প্রোগ্রামার",
+    "কম্পিউটার সায়েন্স শিক্ষার্থী"
+   ]
+  },
+  "kicker": {
+   "en": "CSE student at IIUC",
+   "bn": "IIUC-তে CSE শিক্ষার্থী"
+  },
+  "intro": {
+   "en": [
+    "I’m a 23-year-old CSE student, full-stack developer and competitive programmer from Chattogram, Bangladesh.",
+    "I use React, Node.js, Express and MongoDB most of the time. Right now my focus is on AI agents and building things end to end.",
+    "I’ve built web apps like Stacks, a platform for research papers and code, and I’m now developing an AI agent for a research thesis project."
+   ],
+   "bn": [
+    "আমি চট্টগ্রাম, বাংলাদেশের ২৩ বছর বয়সী একজন CSE শিক্ষার্থী, ফুল-স্ট্যাক ডেভেলপার ও প্রতিযোগিতামূলক প্রোগ্রামার।",
+    "আমি বেশিরভাগ সময় React, Node.js, Express আর MongoDB ব্যবহার করি। এখন আমার ফোকাস AI এজেন্ট আর শুরু থেকে শেষ পর্যন্ত জিনিস বানানোয়।",
+    "আমি Stacks-এর মতো ওয়েব অ্যাপ বানিয়েছি, যা গবেষণাপত্র ও কোডের প্ল্যাটফর্ম, আর এখন একটি গবেষণা থিসিস প্রজেক্টের জন্য AI এজেন্ট ডেভেলপ করছি।"
+   ]
+  },
+  "about": {
+   "en": "I study Computer Science & Engineering at IIUC. I started with C and C++, moved on to Java, and now build full-stack apps with the MERN stack.",
+   "bn": "আমি IIUC-তে কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং পড়ছি। C আর C++ দিয়ে শুরু, তারপর Java, আর এখন MERN স্ট্যাক দিয়ে ফুল-স্ট্যাক অ্যাপ বানাই।"
+  },
+  "facts": [
+   {
+    "label": {
+     "en": "Age",
+     "bn": "বয়স"
+    },
+    "value": {
+     "en": "23",
+     "bn": "২৩ বছর"
+    }
+   },
+   {
+    "label": {
+     "en": "Location",
+     "bn": "স্থান"
+    },
+    "value": {
+     "en": "Chattogram, Bangladesh",
+     "bn": "চট্টগ্রাম, বাংলাদেশ"
+    }
+   },
+   {
+    "label": {
+     "en": "Education",
+     "bn": "শিক্ষা"
+    },
+    "value": {
+     "en": "B.Sc. CSE, IIUC, 6th semester",
+     "bn": "বি.এসসি CSE, IIUC, ৬ষ্ঠ সেমিস্টার"
+    }
+   },
+   {
+    "label": {
+     "en": "Competitive",
+     "bn": "প্রতিযোগিতা"
+    },
+    "value": {
+     "en": "Codeforces, LeetCode and CodeChef",
+     "bn": "Codeforces, LeetCode ও CodeChef"
+    }
+   }
+  ],
+  "story": {
+   "en": [
+    "I completed my SSC in 2019 at BGC Academy School & College and my HSC in 2021 at Patiya Govt. College, both with GPA 5.00.",
+    "In 2023 I went through all five days of the ISSB, the Bangladesh Navy officer selection, and came out with a Red Card.",
+    "In 2024 I started my B.Sc. in Computer Science & Engineering at International Islamic University Chittagong, where I am now in my 6th semester.",
+    "Along the way I built full-stack apps, practiced problems on Codeforces, LeetCode and CodeChef, and I am now building an AI agent for a research thesis project."
+   ],
+   "bn": [
+    "আমি ২০১৯ সালে বিজিসি একাডেমি স্কুল অ্যান্ড কলেজ-এ এসএসসি এবং ২০২১ সালে পটিয়া সরকারি কলেজ-এ এইচএসসি শেষ করেছি, দুটোতেই জিপিএ ৫.০০।",
+    "২০২৩ সালে বাংলাদেশ নৌবাহিনীর অফিসার নির্বাচনী ISSB-র পাঁচ দিনই সম্পন্ন করে রেড কার্ড পেয়েছি।",
+    "২০২৪ সালে ইন্টারন্যাশনাল ইসলামিক ইউনিভার্সিটি চট্টগ্রাম-এ কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিংয়ে বি.এসসি শুরু করি, এখন ৬ষ্ঠ সেমিস্টারে আছি।",
+    "এর মধ্যে ফুল-স্ট্যাক অ্যাপ বানিয়েছি, Codeforces, LeetCode ও CodeChef-এ সমস্যা সমাধান করেছি, আর এখন একটি গবেষণা থিসিস প্রজেক্টের জন্য AI এজেন্ট বানাচ্ছি।"
+   ]
+  },
+  "interests": {
+   "en": [
+    "AI agents",
+    "Full-stack application development",
+    "Research-oriented software",
+    "Competitive programming",
+    "Learning and experimenting with new technologies"
+   ],
+   "bn": [
+    "AI এজেন্ট",
+    "ফুল-স্ট্যাক অ্যাপ্লিকেশন ডেভেলপমেন্ট",
+    "গবেষণাভিত্তিক সফটওয়্যার",
+    "প্রতিযোগিতামূলক প্রোগ্রামিং",
+    "নতুন প্রযুক্তি শেখা ও নিয়ে পরীক্ষা করা"
+   ]
+  }
+ },
+ "settings": {
+  "site_title": "Anik Biswas | Full-stack Developer & Competitive Programmer",
+  "site_description": "Anik Biswas, full-stack developer and competitive programmer from Chattogram, Bangladesh. Projects, skills, education and achievements.",
+  "form_endpoint": "https://formspree.io/f/xqpaynea",
+  "created_at": "2026-04-24T00:00:00+06:00",
+  "deployed_at": "2026-05-03T00:00:00+06:00",
+  "contact_email": "",
+  "available": false
+ },
+ "skill_categories": [
+  {
+   "key": "languages",
+   "name": {
+    "en": "Languages",
+    "bn": "ভাষা"
+   },
+   "sort_order": 0
+  },
+  {
+   "key": "web-frameworks",
+   "name": {
+    "en": "Web & frameworks",
+    "bn": "ওয়েব ও ফ্রেমওয়ার্ক"
+   },
+   "sort_order": 10
+  },
+  {
+   "key": "cloud-databases",
+   "name": {
+    "en": "Cloud & databases",
+    "bn": "ক্লাউড ও ডেটাবেস"
+   },
+   "sort_order": 20
+  },
+  {
+   "key": "tools",
+   "name": {
+    "en": "Tools",
+    "bn": "টুলস"
+   },
+   "sort_order": 30
+  },
+  {
+   "key": "focus",
+   "name": {
+    "en": "Focus",
+    "bn": "ফোকাস"
+   },
+   "sort_order": 40
+  }
+ ],
+ "skills": [
+  {
+   "category": "languages",
+   "name": "C",
+   "icon": "c",
+   "url": "https://en.wikipedia.org/wiki/C_(programming_language)",
+   "is_new": false,
+   "sort_order": 0
+  },
+  {
+   "category": "languages",
+   "name": "C++",
+   "icon": "cplusplus",
+   "url": "https://isocpp.org",
+   "is_new": false,
+   "sort_order": 10
+  },
+  {
+   "category": "languages",
+   "name": "Java",
+   "icon": "openjdk",
+   "url": "https://www.java.com",
+   "is_new": false,
+   "sort_order": 20
+  },
+  {
+   "category": "languages",
+   "name": "Python",
+   "icon": "python",
+   "url": "https://www.python.org",
+   "is_new": false,
+   "sort_order": 30
+  },
+  {
+   "category": "languages",
+   "name": "JavaScript",
+   "icon": "javascript",
+   "url": "https://developer.mozilla.org/docs/Web/JavaScript",
+   "is_new": false,
+   "sort_order": 40
+  },
+  {
+   "category": "web-frameworks",
+   "name": "React",
+   "icon": "react",
+   "url": "https://react.dev",
+   "is_new": false,
+   "sort_order": 0
+  },
+  {
+   "category": "web-frameworks",
+   "name": "Node.js",
+   "icon": "nodedotjs",
+   "url": "https://nodejs.org",
+   "is_new": false,
+   "sort_order": 10
+  },
+  {
+   "category": "web-frameworks",
+   "name": "Express.js",
+   "icon": "express",
+   "url": "https://expressjs.com",
+   "is_new": false,
+   "sort_order": 20
+  },
+  {
+   "category": "web-frameworks",
+   "name": "Next.js",
+   "icon": "nextdotjs",
+   "url": "https://nextjs.org",
+   "is_new": false,
+   "sort_order": 30
+  },
+  {
+   "category": "web-frameworks",
+   "name": "HTML5",
+   "icon": "html5",
+   "url": "https://developer.mozilla.org/docs/Web/HTML",
+   "is_new": false,
+   "sort_order": 40
+  },
+  {
+   "category": "web-frameworks",
+   "name": "CSS3",
+   "icon": "css3",
+   "url": "https://developer.mozilla.org/docs/Web/CSS",
+   "is_new": false,
+   "sort_order": 50
+  },
+  {
+   "category": "cloud-databases",
+   "name": "MongoDB",
+   "icon": "mongodb",
+   "url": "https://www.mongodb.com",
+   "is_new": false,
+   "sort_order": 0
+  },
+  {
+   "category": "cloud-databases",
+   "name": "MySQL",
+   "icon": "mysql",
+   "url": "https://www.mysql.com",
+   "is_new": false,
+   "sort_order": 10
+  },
+  {
+   "category": "cloud-databases",
+   "name": "Supabase",
+   "icon": "supabase",
+   "url": "https://supabase.com",
+   "is_new": true,
+   "sort_order": 20
+  },
+  {
+   "category": "cloud-databases",
+   "name": "Firebase",
+   "icon": "firebase",
+   "url": "https://firebase.google.com",
+   "is_new": false,
+   "sort_order": 30
+  },
+  {
+   "category": "cloud-databases",
+   "name": "Vercel",
+   "icon": "vercel",
+   "url": "https://vercel.com",
+   "is_new": false,
+   "sort_order": 40
+  },
+  {
+   "category": "tools",
+   "name": "Git",
+   "icon": "git",
+   "url": "https://git-scm.com",
+   "is_new": false,
+   "sort_order": 0
+  },
+  {
+   "category": "tools",
+   "name": "GitHub",
+   "icon": "github",
+   "url": "https://github.com",
+   "is_new": false,
+   "sort_order": 10
+  },
+  {
+   "category": "tools",
+   "name": "MS Word",
+   "icon": "ms-word",
+   "url": "https://www.microsoft.com/microsoft-365/word",
+   "is_new": false,
+   "sort_order": 20
+  },
+  {
+   "category": "tools",
+   "name": "MS Excel",
+   "icon": "ms-excel",
+   "url": "https://www.microsoft.com/microsoft-365/excel",
+   "is_new": false,
+   "sort_order": 30
+  },
+  {
+   "category": "tools",
+   "name": "MS PowerPoint",
+   "icon": "ms-powerpoint",
+   "url": "https://www.microsoft.com/microsoft-365/powerpoint",
+   "is_new": false,
+   "sort_order": 40
+  },
+  {
+   "category": "focus",
+   "name": "Competitive Programming",
+   "icon": null,
+   "url": null,
+   "is_new": false,
+   "sort_order": 0
+  },
+  {
+   "category": "focus",
+   "name": "AI Integration",
+   "icon": null,
+   "url": null,
+   "is_new": false,
+   "sort_order": 10
+  }
+ ],
+ "projects": [
+  {
+   "slug": "ai-agent",
+   "kind": "main",
+   "name": "AI Agent",
+   "summary": {
+    "en": "An AI agent for a research thesis team. I’m the developer behind the pipeline and tooling.",
+    "bn": "একটি গবেষণা থিসিস দলের জন্য AI এজেন্ট। পাইপলাইন ও টুলিংয়ের ডেভেলপার আমি।"
+   },
+   "description": {
+    "en": "This is an AI agent built to support a research thesis in signal processing. I’m the developer on the team. My part is the software side: checking data quality, preprocessing recordings, tracking experiments and logging every action, so the results stay honest and reproducible. Everything runs locally on free, open-source tools.",
+    "bn": "এটি একটি গবেষণা থিসিসের জন্য বানানো AI এজেন্ট, যা সিগন্যাল প্রসেসিং নিয়ে কাজ করে। আমি টিমের ডেভেলপার। সফটওয়্যার দিকটা আমার: ডেটার মান যাচাই, রেকর্ডিং প্রিপ্রসেস, এক্সপেরিমেন্ট ট্র্যাক করা এবং প্রতিটি কাজের লগ রাখা, যাতে ফলাফল সৎ ও পুনরুৎপাদনযোগ্য থাকে। পুরোটা বিনামূল্যের ওপেন-সোর্স টুলে লোকালি চলে।"
+   },
+   "highlights": {
+    "en": [
+     "Data quality checks and preprocessing pipeline",
+     "Experiment tracking with an activity log",
+     "Runs locally on free, open-source tools"
+    ],
+    "bn": [
+     "ডেটা কোয়ালিটি চেক ও প্রিপ্রসেসিং পাইপলাইন",
+     "অ্যাক্টিভিটি লগসহ এক্সপেরিমেন্ট ট্র্যাকিং",
+     "বিনামূল্যের ওপেন-সোর্স টুলে লোকালি চলে"
+    ]
+   },
+   "tech": [
+    "Python",
+    "AI Agent"
+   ],
+   "status": "ongoing",
+   "live_url": null,
+   "github_url": null,
+   "cover": "images/ai-agent.webp",
+   "gallery": [],
+   "featured": true,
+   "published": true,
+   "sort_order": 0
+  },
+  {
+   "slug": "stacks",
+   "kind": "main",
+   "name": "Stacks",
+   "summary": {
+    "en": "A repository platform for research papers, publications and code projects, like GitHub for academic and industry work.",
+    "bn": "গবেষণাপত্র, প্রকাশনা ও কোড প্রজেক্টের জন্য একটি রিপোজিটরি প্ল্যাটফর্ম।"
+   },
+   "description": {
+    "en": "Stacks is a MERN-based repository platform for gathering thesis papers, research publications and code projects across academic and industry sectors. It is a single place to publish and discover work, the way developers publish on GitHub. Sign-in is handled with Firebase Authentication, papers and projects live in MongoDB, and the app is deployed on Vercel.",
+    "bn": "Stacks একটি MERN-ভিত্তিক রিপোজিটরি প্ল্যাটফর্ম, যেখানে একাডেমিক ও ইন্ডাস্ট্রির থিসিস পেপার, গবেষণা প্রকাশনা ও কোড প্রজেক্ট এক জায়গায় জমা হয়। ডেভেলপাররা যেমন GitHub-এ কাজ প্রকাশ করে, তেমনি এখানে কাজ প্রকাশ ও খুঁজে পাওয়া যায়। সাইন-ইন হয় Firebase Authentication দিয়ে, পেপার ও প্রজেক্ট থাকে MongoDB-তে, আর অ্যাপ ডেপ্লয় করা Vercel-এ।"
+   },
+   "highlights": {
+    "en": [
+     "Firebase Authentication for secure sign-in",
+     "MongoDB-backed storage for papers and projects",
+     "Built and deployed independently, live on Vercel"
+    ],
+    "bn": [
+     "নিরাপদ সাইন-ইনের জন্য Firebase Authentication",
+     "গবেষণাপত্র ও প্রজেক্টের জন্য MongoDB স্টোরেজ",
+     "একাই বানানো ও ডেপ্লয় করা, Vercel-এ লাইভ"
+    ]
+   },
+   "tech": [
+    "React",
+    "Node.js",
+    "MongoDB",
+    "Firebase Auth"
+   ],
+   "status": "live",
+   "live_url": "https://stacks-seven-henna.vercel.app",
+   "github_url": "https://github.com/CeLesTiaL-cmd/Stacks",
+   "cover": "images/stacks.webp",
+   "gallery": [],
+   "featured": true,
+   "published": true,
+   "sort_order": 10
+  },
+  {
+   "slug": "notaloy",
+   "kind": "main",
+   "name": "Notaloy",
+   "summary": {
+    "en": "An academic notes platform for Bangladeshi university students.",
+    "bn": "বাংলাদেশের বিশ্ববিদ্যালয় শিক্ষার্থীদের জন্য একটি একাডেমিক নোট প্ল্যাটফর্ম।"
+   },
+   "description": {
+    "en": "Notaloy is an academic notes platform for university students in Bangladesh. Students can find and share notes from more than 25 universities, organized by department, semester and subject, so the right notes are easy to reach.",
+    "bn": "Notaloy বাংলাদেশের বিশ্ববিদ্যালয় শিক্ষার্থীদের জন্য একটি একাডেমিক নোট প্ল্যাটফর্ম। ২৫টির বেশি বিশ্ববিদ্যালয়ের নোট বিভাগ, সেমিস্টার ও বিষয় অনুযায়ী সাজানো, তাই দরকারি নোট সহজে পাওয়া যায়।"
+   },
+   "highlights": {
+    "en": [
+     "Notes from 25+ Bangladeshi universities",
+     "Organized by department, semester and subject",
+     "Built and shipped end to end"
+    ],
+    "bn": [
+     "২৫টির বেশি বাংলাদেশি বিশ্ববিদ্যালয়ের নোট",
+     "বিভাগ, সেমিস্টার ও বিষয় অনুযায়ী সাজানো",
+     "শুরু থেকে শেষ পর্যন্ত নিজে বানানো ও রিলিজ করা"
+    ]
+   },
+   "tech": [
+    "Web App"
+   ],
+   "status": "live",
+   "live_url": "https://notaloy.lovable.app",
+   "github_url": null,
+   "cover": "images/notaloy.webp",
+   "gallery": [],
+   "featured": true,
+   "published": true,
+   "sort_order": 20
+  },
+  {
+   "slug": "crafio",
+   "kind": "main",
+   "name": "Crafio",
+   "summary": {
+    "en": "A CV builder with 23 professional templates and A4 PDF export.",
+    "bn": "২৩টি পেশাদার টেমপ্লেট ও A4 PDF এক্সপোর্টসহ একটি সিভি বিল্ডার।"
+   },
+   "description": {
+    "en": "Crafio helps students and professionals build polished, ATS-friendly CVs in minutes. It offers 23 professional templates and exports a clean A4 PDF.",
+    "bn": "Crafio শিক্ষার্থী ও পেশাজীবীদের কয়েক মিনিটে পরিপাটি, ATS-ফ্রেন্ডলি সিভি বানাতে সাহায্য করে। এতে আছে ২৩টি পেশাদার টেমপ্লেট এবং পরিষ্কার A4 PDF এক্সপোর্ট।"
+   },
+   "highlights": {
+    "en": [
+     "23 professional templates",
+     "ATS-friendly layouts",
+     "A4 PDF export"
+    ],
+    "bn": [
+     "২৩টি পেশাদার টেমপ্লেট",
+     "ATS-ফ্রেন্ডলি লেআউট",
+     "A4 PDF এক্সপোর্ট"
+    ]
+   },
+   "tech": [
+    "Web App"
+   ],
+   "status": "live",
+   "live_url": "https://crafio.lovable.app",
+   "github_url": null,
+   "cover": "images/crafio.webp",
+   "gallery": [],
+   "featured": true,
+   "published": true,
+   "sort_order": 30
+  },
+  {
+   "slug": "shopeasy",
+   "kind": "main",
+   "name": "ShopEasy",
+   "summary": {
+    "en": "A small online shop with a product grid and a working cart, built without a framework.",
+    "bn": "প্রোডাক্ট গ্রিড ও কাজ করা কার্টসহ একটি ছোট অনলাইন শপ, ফ্রেমওয়ার্ক ছাড়া বানানো।"
+   },
+   "description": {
+    "en": "ShopEasy is a small online shopping site with a product listing, add-to-cart buttons and a live cart counter. It is built with vanilla HTML, CSS and JavaScript and no framework, so the cart logic is written by hand.",
+    "bn": "ShopEasy একটি ছোট অনলাইন শপিং সাইট, যেখানে আছে প্রোডাক্ট লিস্টিং, অ্যাড-টু-কার্ট বাটন ও চলমান কার্ট কাউন্টার। এটি কোনো ফ্রেমওয়ার্ক ছাড়া HTML, CSS ও JavaScript-এ বানানো, তাই কার্টের লজিক নিজে হাতে লেখা।"
+   },
+   "highlights": {
+    "en": [
+     "Vanilla HTML, CSS and JavaScript, no framework",
+     "Cart logic built by hand",
+     "Hosted on GitHub Pages"
+    ],
+    "bn": [
+     "কোনো ফ্রেমওয়ার্ক ছাড়া HTML, CSS ও JavaScript",
+     "কার্টের লজিক নিজে হাতে লেখা",
+     "GitHub Pages-এ হোস্ট করা"
+    ]
+   },
+   "tech": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+   ],
+   "status": "live",
+   "live_url": "https://celestial-cmd.github.io/ShopEasy/",
+   "github_url": "https://github.com/CeLesTiaL-cmd/ShopEasy",
+   "cover": "images/ec.webp",
+   "gallery": [],
+   "featured": true,
+   "published": true,
+   "sort_order": 40
+  },
+  {
+   "slug": "ai-iot-disaster-management-system",
+   "kind": "other",
+   "name": "AI IoT Disaster Management System",
+   "summary": {
+    "en": "Group lab project for the Embedded Systems Lab (CSE-3524), submitted Aug 2026 with a team of four.",
+    "bn": "এমবেডেড সিস্টেমস ল্যাবের (CSE-3524) গ্রুপ প্রজেক্ট, চারজনের টিমে ২০২৬-এর আগস্টে জমা দেওয়া।"
+   },
+   "description": {
+    "en": "Group lab project for the Embedded Systems Lab (CSE-3524), submitted Aug 2026 with a team of four.",
+    "bn": "এমবেডেড সিস্টেমস ল্যাবের (CSE-3524) গ্রুপ প্রজেক্ট, চারজনের টিমে ২০২৬-এর আগস্টে জমা দেওয়া।"
+   },
+   "highlights": {
+    "en": [],
+    "bn": []
+   },
+   "tech": [
+    "ESP32",
+    "IoT",
+    "AI"
+   ],
+   "status": "completed",
+   "live_url": null,
+   "github_url": null,
+   "cover": null,
+   "gallery": [],
+   "featured": false,
+   "published": true,
+   "sort_order": 100
+  },
+  {
+   "slug": "radar-system",
+   "kind": "other",
+   "name": "Radar System",
+   "summary": {
+    "en": "A servo sweeps an ultrasonic sensor to map distances across an arc, radar style.",
+    "bn": "একটি সার্ভো মোটর আলট্রাসনিক সেন্সরকে ঘুরিয়ে একটি চাপ জুড়ে দূরত্ব মাপে, রাডারের মতো।"
+   },
+   "description": {
+    "en": "A servo sweeps an ultrasonic sensor to map distances across an arc, radar style.",
+    "bn": "একটি সার্ভো মোটর আলট্রাসনিক সেন্সরকে ঘুরিয়ে একটি চাপ জুড়ে দূরত্ব মাপে, রাডারের মতো।"
+   },
+   "highlights": {
+    "en": [],
+    "bn": []
+   },
+   "tech": [
+    "Arduino Uno",
+    "Servo",
+    "Ultrasonic"
+   ],
+   "status": "completed",
+   "live_url": null,
+   "github_url": null,
+   "cover": null,
+   "gallery": [],
+   "featured": false,
+   "published": true,
+   "sort_order": 110
+  },
+  {
+   "slug": "hostel-booking-management",
+   "kind": "other",
+   "name": "Hostel Booking & Management",
+   "summary": {
+    "en": "Room allocation, tenant records and real-time querying for a student hostel.",
+    "bn": "ছাত্র হোস্টেলের রুম বরাদ্দ, ভাড়াটিয়ার রেকর্ড ও রিয়েল-টাইম কোয়েরি।"
+   },
+   "description": {
+    "en": "Room allocation, tenant records and real-time querying for a student hostel.",
+    "bn": "ছাত্র হোস্টেলের রুম বরাদ্দ, ভাড়াটিয়ার রেকর্ড ও রিয়েল-টাইম কোয়েরি।"
+   },
+   "highlights": {
+    "en": [],
+    "bn": []
+   },
+   "tech": [
+    "Java",
+    "MySQL"
+   ],
+   "status": "completed",
+   "live_url": null,
+   "github_url": null,
+   "cover": null,
+   "gallery": [],
+   "featured": false,
+   "published": true,
+   "sort_order": 120
+  },
+  {
+   "slug": "online-food-ordering",
+   "kind": "other",
+   "name": "Online Food Ordering",
+   "summary": {
+    "en": "A multi-tier ordering platform built around OOP principles and menu management.",
+    "bn": "OOP নীতির ওপর গড়া মাল্টি-টিয়ার অর্ডারিং প্ল্যাটফর্ম, মেনু ম্যানেজমেন্টসহ।"
+   },
+   "description": {
+    "en": "A multi-tier ordering platform built around OOP principles and menu management.",
+    "bn": "OOP নীতির ওপর গড়া মাল্টি-টিয়ার অর্ডারিং প্ল্যাটফর্ম, মেনু ম্যানেজমেন্টসহ।"
+   },
+   "highlights": {
+    "en": [],
+    "bn": []
+   },
+   "tech": [
+    "Java",
+    "C++"
+   ],
+   "status": "completed",
+   "live_url": null,
+   "github_url": null,
+   "cover": null,
+   "gallery": [],
+   "featured": false,
+   "published": true,
+   "sort_order": 130
+  },
+  {
+   "slug": "turf-management",
+   "kind": "other",
+   "name": "Turf Management",
+   "summary": {
+    "en": "A console-based slot booking and scheduling system using optimized data structures.",
+    "bn": "অপ্টিমাইজড ডেটা স্ট্রাকচারে বানানো কনসোলভিত্তিক স্লট বুকিং ও শিডিউলিং সিস্টেম।"
+   },
+   "description": {
+    "en": "A console-based slot booking and scheduling system using optimized data structures.",
+    "bn": "অপ্টিমাইজড ডেটা স্ট্রাকচারে বানানো কনসোলভিত্তিক স্লট বুকিং ও শিডিউলিং সিস্টেম।"
+   },
+   "highlights": {
+    "en": [],
+    "bn": []
+   },
+   "tech": [
+    "C"
+   ],
+   "status": "completed",
+   "live_url": null,
+   "github_url": null,
+   "cover": null,
+   "gallery": [],
+   "featured": false,
+   "published": true,
+   "sort_order": 140
+  },
+  {
+   "slug": "logic-arena",
+   "kind": "other",
+   "name": "Logic-Arena",
+   "summary": {
+    "en": "A logic game where you find the path by building your own logic.",
+    "bn": "নিজের লজিক বানিয়ে পথ খুঁজে বের করার একটি লজিক গেম।"
+   },
+   "description": {
+    "en": "A logic game where you find the path by building your own logic.",
+    "bn": "নিজের লজিক বানিয়ে পথ খুঁজে বের করার একটি লজিক গেম।"
+   },
+   "highlights": {
+    "en": [],
+    "bn": []
+   },
+   "tech": [
+    "JavaScript"
+   ],
+   "status": "completed",
+   "live_url": null,
+   "github_url": "https://github.com/CeLesTiaL-cmd/Logic-Arena",
+   "cover": null,
+   "gallery": [],
+   "featured": false,
+   "published": true,
+   "sort_order": 150
+  },
+  {
+   "slug": "pixelo",
+   "kind": "other",
+   "name": "Pixelo",
+   "summary": {
+    "en": "A simple design built with HTML and CSS.",
+    "bn": "HTML ও CSS দিয়ে বানানো একটি সাধারণ ডিজাইন।"
+   },
+   "description": {
+    "en": "A simple design built with HTML and CSS.",
+    "bn": "HTML ও CSS দিয়ে বানানো একটি সাধারণ ডিজাইন।"
+   },
+   "highlights": {
+    "en": [],
+    "bn": []
+   },
+   "tech": [
+    "HTML",
+    "CSS"
+   ],
+   "status": "completed",
+   "live_url": null,
+   "github_url": "https://github.com/CeLesTiaL-cmd/Pixelo",
+   "cover": null,
+   "gallery": [],
+   "featured": false,
+   "published": true,
+   "sort_order": 160
+  },
+  {
+   "slug": "serenova",
+   "kind": "other",
+   "name": "SeReNoVa",
+   "summary": {
+    "en": "A frontend design template.",
+    "bn": "একটি ফ্রন্টএন্ড ডিজাইন টেমপ্লেট।"
+   },
+   "description": {
+    "en": "A frontend design template.",
+    "bn": "একটি ফ্রন্টএন্ড ডিজাইন টেমপ্লেট।"
+   },
+   "highlights": {
+    "en": [],
+    "bn": []
+   },
+   "tech": [
+    "HTML",
+    "Frontend"
+   ],
+   "status": "completed",
+   "live_url": null,
+   "github_url": "https://github.com/CeLesTiaL-cmd/SeReNoVa",
+   "cover": null,
+   "gallery": [],
+   "featured": false,
+   "published": true,
+   "sort_order": 170
+  }
+ ],
+ "education": [
+  {
+   "code": "IIUC",
+   "logo": "images/logos/iiuc.png",
+   "period": {
+    "en": "2024 – Present",
+    "bn": "২০২৪ – বর্তমান"
+   },
+   "level": {
+    "en": "B.Sc. in CSE",
+    "bn": "বি.এসসি, CSE"
+   },
+   "institution": {
+    "en": "International Islamic University Chittagong",
+    "bn": "ইন্টারন্যাশনাল ইসলামিক ইউনিভার্সিটি চট্টগ্রাম"
+   },
+   "description": {
+    "en": "Currently in the 6th semester, Dept. of CSE.",
+    "bn": "বর্তমানে ৬ষ্ঠ সেমিস্টারে, সিএসই বিভাগ।"
+   },
+   "result": {
+    "en": "Ongoing",
+    "bn": "চলমান"
+   },
+   "courses": {
+    "en": [
+     "Database Management Systems",
+     "Microprocessors & Embedded Systems",
+     "Water Quality Management"
+    ],
+    "bn": [
+     "ডেটাবেস ম্যানেজমেন্ট সিস্টেমস",
+     "মাইক্রোপ্রসেসর ও এমবেডেড সিস্টেমস",
+     "পানির গুণমান ব্যবস্থাপনা"
+    ]
+   },
+   "published": true,
+   "sort_order": 0
+  },
+  {
+   "code": "PGC",
+   "logo": "images/logos/pgc.jpg",
+   "period": {
+    "en": "2019 – 2021",
+    "bn": "২০১৯ – ২০২১"
+   },
+   "level": {
+    "en": "HSC, Science",
+    "bn": "এইচএসসি, বিজ্ঞান"
+   },
+   "institution": {
+    "en": "Patiya Govt. College",
+    "bn": "পটিয়া সরকারি কলেজ"
+   },
+   "description": {
+    "en": "Higher Secondary Certificate, Science stream.",
+    "bn": "উচ্চ মাধ্যমিক সার্টিফিকেট, বিজ্ঞান বিভাগ।"
+   },
+   "result": {
+    "en": "GPA 5.00 / 5.00",
+    "bn": "জিপিএ ৫.০০ / ৫.০০"
+   },
+   "courses": {
+    "en": [],
+    "bn": []
+   },
+   "published": true,
+   "sort_order": 10
+  },
+  {
+   "code": "BGC",
+   "logo": "images/logos/bgc.jpg",
+   "period": {
+    "en": "2017 – 2019",
+    "bn": "২০১৭ – ২০১৯"
+   },
+   "level": {
+    "en": "SSC, Science",
+    "bn": "এসএসসি, বিজ্ঞান"
+   },
+   "institution": {
+    "en": "BGC Academy School & College",
+    "bn": "বিজিসি একাডেমি স্কুল অ্যান্ড কলেজ"
+   },
+   "description": {
+    "en": "Secondary School Certificate, Science stream.",
+    "bn": "মাধ্যমিক স্কুল সার্টিফিকেট, বিজ্ঞান বিভাগ।"
+   },
+   "result": {
+    "en": "GPA 5.00 / 5.00",
+    "bn": "জিপিএ ৫.০০ / ৫.০০"
+   },
+   "courses": {
+    "en": [],
+    "bn": []
+   },
+   "published": true,
+   "sort_order": 20
+  }
+ ],
+ "achievements": [
+  {
+   "period": "2026-09",
+   "title": {
+    "en": "IIUC CSE Fest 2026: appreciation certificate and AI seminar participation",
+    "bn": "IIUC CSE Fest 2026: প্রশংসাপত্র ও AI সেমিনারে অংশগ্রহণ"
+   },
+   "details": {
+    "en": [
+     "Certificate of Appreciation for event participation",
+     "Certificate of Participation, AI Seminar on trust, transparency and optimization in real-world AI"
+    ],
+    "bn": [
+     "ইভেন্টে অংশগ্রহণের জন্য Certificate of Appreciation",
+     "AI সেমিনারে Certificate of Participation: বাস্তব ব্যবহারে বিশ্বাসযোগ্যতা, স্বচ্ছতা ও অপটিমাইজেশন"
+    ]
+   },
+   "published": true,
+   "sort_order": 0
+  },
+  {
+   "period": "2025-10",
+   "title": {
+    "en": "IIUC Inter-University Bootcamp: 5th place, top 10 with 3 problems solved",
+    "bn": "IIUC ইন্টার-ইউনিভার্সিটি বুটক্যাম্প: ৫ম স্থান, ৩টি সমস্যা সমাধান করে সেরা ১০"
+   },
+   "details": {
+    "en": [
+     "5th place, Individual Short Contest 03",
+     "3 problems solved, placed in the top 10"
+    ],
+    "bn": [
+     "ইন্ডিভিজুয়াল শর্ট কনটেস্ট ০৩-এ ৫ম স্থান",
+     "৩টি সমস্যা সমাধান করে সেরা ১০-এ"
+    ]
+   },
+   "published": true,
+   "sort_order": 10
+  },
+  {
+   "period": "2025-09",
+   "title": {
+    "en": "Attended ICAI 2025, a 2-day AI congress",
+    "bn": "ICAI 2025-এ অংশগ্রহণ, দুই দিনের AI কংগ্রেস"
+   },
+   "details": {
+    "en": [
+     "Attended the 2-day congress, organized by the IEEE Systems Council BUBT Student Branch Chapter"
+    ],
+    "bn": [
+     "IEEE Systems Council BUBT Student Branch Chapter আয়োজিত দুই দিনের কংগ্রেসে অংশগ্রহণ"
+    ]
+   },
+   "published": true,
+   "sort_order": 20
+  },
+  {
+   "period": "2023",
+   "title": {
+    "en": "ISSB, Bangladesh Navy officer selection: completed all 5 days, Red Card",
+    "bn": "ISSB, বাংলাদেশ নৌবাহিনী অফিসার নির্বাচন: ৫ দিন সম্পন্ন, রেড কার্ড"
+   },
+   "details": {
+    "en": [
+     "Completed all 5 days of physical and mental assessment",
+     "Earned a Red Card"
+    ],
+    "bn": [
+     "৫ দিনের শারীরিক ও মানসিক মূল্যায়ন সম্পন্ন",
+     "রেড কার্ড অর্জন"
+    ]
+   },
+   "published": true,
+   "sort_order": 30
+  }
+ ],
+ "social_links": [
+  {
+   "label": "GitHub",
+   "icon": "github",
+   "url": "https://github.com/CeLesTiaL-cmd",
+   "sort_order": 0
+  },
+  {
+   "label": "LinkedIn",
+   "icon": "linkedin",
+   "url": "https://www.linkedin.com/in/anik-biswas-67717832a/",
+   "sort_order": 10
+  },
+  {
+   "label": "Facebook",
+   "icon": "facebook",
+   "url": "https://www.facebook.com/anikbiswas6732",
+   "sort_order": 20
+  },
+  {
+   "label": "Codeforces",
+   "icon": "codeforces",
+   "url": "https://codeforces.com/profile/Anik_Biswas_01",
+   "sort_order": 30
+  },
+  {
+   "label": "LeetCode",
+   "icon": "leetcode",
+   "url": "https://leetcode.com/u/Anik_Biswas23/",
+   "sort_order": 40
+  },
+  {
+   "label": "CodeChef",
+   "icon": "codechef",
+   "url": "https://www.codechef.com/users/z_marshal",
+   "sort_order": 50
+  }
+ ],
+ "story_chapters": [
+  {
+   "key": "intro",
+   "title": {
+    "en": "Anik Biswas",
+    "bn": "অনিক বিশ্বাস"
+   },
+   "body": {
+    "en": "Full-stack developer, competitive programmer and CSE student.",
+    "bn": "ফুল-স্ট্যাক ডেভেলপার, প্রতিযোগিতামূলক প্রোগ্রামার ও CSE শিক্ষার্থী।"
+   },
+   "image": "images/anik.webp",
+   "enabled": true,
+   "sort_order": 0
+  },
+  {
+   "key": "who",
+   "title": {
+    "en": "Who I am",
+    "bn": "আমি কে"
+   },
+   "body": {
+    "en": "",
+    "bn": ""
+   },
+   "image": "images/anik.webp",
+   "enabled": true,
+   "sort_order": 10
+  },
+  {
+   "key": "education",
+   "title": {
+    "en": "Where it started",
+    "bn": "যেখান থেকে শুরু"
+   },
+   "body": {
+    "en": "Two GPA 5.00 certificates, then a computer science degree.",
+    "bn": "দুটি জিপিএ ৫.০০ সার্টিফিকেট, তারপর কম্পিউটার সায়েন্সে ডিগ্রি।"
+   },
+   "image": null,
+   "enabled": true,
+   "sort_order": 20
+  },
+  {
+   "key": "journey",
+   "title": {
+    "en": "The development journey",
+    "bn": "ডেভেলপমেন্টের পথচলা"
+   },
+   "body": {
+    "en": "It started with C and C++, moved on to Java, and now the MERN stack.",
+    "bn": "শুরু C আর C++ দিয়ে, তারপর Java, আর এখন MERN স্ট্যাক।"
+   },
+   "image": null,
+   "enabled": true,
+   "sort_order": 30
+  },
+  {
+   "key": "products",
+   "title": {
+    "en": "Building real products",
+    "bn": "বাস্তব প্রোডাক্ট বানানো"
+   },
+   "body": {
+    "en": "Shipped, live and in use.",
+    "bn": "বানানো, লাইভ এবং ব্যবহারযোগ্য।"
+   },
+   "image": null,
+   "enabled": true,
+   "sort_order": 40
+  },
+  {
+   "key": "achievements",
+   "title": {
+    "en": "Milestones",
+    "bn": "মাইলফলক"
+   },
+   "body": {
+    "en": "Contests, events and selections along the way.",
+    "bn": "পথে পাওয়া প্রতিযোগিতা, ইভেন্ট ও নির্বাচন।"
+   },
+   "image": null,
+   "enabled": true,
+   "sort_order": 50
+  },
+  {
+   "key": "now",
+   "title": {
+    "en": "What I am building now",
+    "bn": "এখন যা বানাচ্ছি"
+   },
+   "body": {
+    "en": "",
+    "bn": ""
+   },
+   "image": null,
+   "enabled": true,
+   "sort_order": 60
+  },
+  {
+   "key": "ending",
+   "title": {
+    "en": "The next line",
+    "bn": "পরের লাইন"
+   },
+   "body": {
+    "en": "Every product starts as a single line of code. Let’s write the next one together.",
+    "bn": "প্রতিটি প্রোডাক্ট শুরু হয় এক লাইন কোড দিয়ে। পরেরটা চলুন একসাথে লিখি।"
+   },
+   "image": "images/anik.webp",
+   "enabled": true,
+   "sort_order": 70
+  }
+ ]
+}
