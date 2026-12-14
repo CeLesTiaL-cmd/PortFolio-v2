@@ -67,17 +67,32 @@ npm run preview        # production version local-e dekhen
 ```
 Automated test (optional): `npm run build`, tarpor `python3 tests/e2e.py` (Playwright dorkar: `pip install playwright && playwright install chromium`).
 
-## PART 7 — Deploy (GitHub Pages + anik.is-a.dev, ager moto)
+## PART 7 — Deploy (NOTUN alada repo, apnar purano site/domain-e hat dibo na)
 
-1. Ei project-er shob file apnar GitHub repo-te push korun (`.env` push hobe na, `.gitignore` e ache).
-2. GitHub repo → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. **Settings → Secrets and variables → Actions → New repository secret**: duita secret:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`
-4. `main` branch-e push korlei `.github/workflows/deploy.yml` automatically build + deploy kore. Custom domain `anik.is-a.dev` `public/CNAME` theke ager moto thakbe.
-5. Supabase → **Authentication → URL Configuration → Site URL** = `https://anik.is-a.dev`.
+Purano repo (anik.is-a.dev) jemon ache temni thakbe. Notun version alada repo-te:
 
-(Vercel/Netlify use korle: Build command `npm run build`, Output `dist`, ar duita Environment Variable same nam-e dilen.)
+1. https://github.com/new → naam `PortFolio-v2`, **Public**, kono README/gitignore tick dibenna → Create.
+2. VS Code terminal-e (project folder-e):
+```
+git add -A
+git commit -m "Portfolio v2"
+git branch -M main
+git remote add origin https://github.com/CeLesTiaL-cmd/PortFolio-v2.git
+git push -u origin main
+```
+3. Repo → **Settings → Pages → Source: GitHub Actions**.
+4. Repo → **Settings → Secrets and variables → Actions → Secrets** e duita secret: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`.
+5. **Actions** tab-e "Deploy to GitHub Pages" shobuj hole site: `https://celestial-cmd.github.io/PortFolio-v2/` (admin: `.../admin.html`).
+6. Supabase → Authentication → URL Configuration → Site URL = oi notun address.
+
+Ei repo-te **kono CNAME file nei**, tai `anik.is-a.dev` kokhono ei repo-ke chhuye na.
+
+### Pore notun version-ta main domain-e nite chaile
+1. Purano repo → Settings → Pages → Custom domain faka kore Save, ar oi repo-r `CNAME` file delete.
+2. Notun repo-te `public/CNAME` file banan, vitore shudhu `anik.is-a.dev`. Push.
+3. Notun repo → Settings → Pages → Custom domain = `anik.is-a.dev` → Save → Enforce HTTPS.
+4. Notun repo → Settings → Secrets and variables → Actions → **Variables** → `VITE_SITE_URL` = `https://anik.is-a.dev` (SEO/share image-er jonno).
+5. Supabase Site URL = `https://anik.is-a.dev`.
 
 ## Security checklist
 - [ ] Shudhu anon key frontend-e. `service_role` kothao nei.

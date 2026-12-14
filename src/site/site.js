@@ -12,7 +12,9 @@ let tickTimer = 0;
 let current = null;
 
 const statusPill = (p) => `<span class="pill pill--${esc(p.status)}">${esc(t('status_' + p.status))}</span>`;
-const title = (key) => `<h1>${esc(t(key))}<span class="dot">.</span></h1>`;
+const NUM = { about_title: 2, skills_title: 3, projects_title: 4, ach_title: 5, contact_title: 6 };
+/** Same top row as the home hero (mono meta line) + the same giant heading, so every page feels like one system. */
+const title = (key) => `<div class="hero__meta sec-meta"><span>${String(NUM[key] || 1).padStart(2, '0')} — ${esc(t(key))}</span><span>${esc(getContent().profile.location || '')}</span></div><h1>${esc(t(key))}<span class="dot">.</span></h1>`;
 
 function cover(p) {
   return p.cover ? `<img src="${esc(mediaUrl(p.cover))}" alt="${esc(p.name)}" width="1400" height="760" loading="lazy" decoding="async">` : `<b aria-hidden="true">${esc(p.name[0] || '·')}</b>`;

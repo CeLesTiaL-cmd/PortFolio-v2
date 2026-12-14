@@ -17,7 +17,7 @@ html[data-tone='dark']  { --s-fg: #F4EFE5; --s-fg2: #B9B3A7; --s-line: rgba(244,
 .skick { font: 500 12px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--s-fg2); display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
 .skick span { color: var(--red); font-weight: 600; }
 html[data-tone='dark'] .skick span { color: #fff; }
-.sc-education .skick span { color: #fff; }
+.sc-education .skick span { color: var(--red); }
 .big { font-size: clamp(38px, 6.6vw, 112px); font-weight: 800; letter-spacing: -.045em; line-height: .96; }
 .slead { font-size: clamp(18px, 2vw, 28px); line-height: 1.4; color: var(--s-fg2); max-width: 36ch; }
 .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .14em 0 .12em; margin: -.14em 0 -.12em; }
@@ -38,7 +38,7 @@ html[data-tone='dark'] .sbtn--solid { background: #F4EFE5; color: #111; border-c
 .in__grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(17,17,17,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(17,17,17,.06) 1px, transparent 1px); background-size: 40px 40px; -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); pointer-events: none; }
 .in__meta { position: absolute; top: calc(var(--bar-h) + 18px + env(safe-area-inset-top, 0px)); left: var(--pad); right: var(--pad); display: flex; justify-content: space-between; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
 .in__stage { position: relative; flex: 1; display: flex; align-items: center; min-height: 0; will-change: transform; }
-.in__name { font-size: clamp(66px, min(19vw, 28svh), 360px); color: var(--red); position: relative; z-index: 1; margin-top: 4svh; }
+.in__name { font-size: clamp(66px, min(19vw, 28svh), 360px); color: #111; position: relative; z-index: 1; margin-top: 4svh; }
 .in__name .ln { display: block; overflow: hidden; padding: .03em .12em .03em 0; margin-right: -.12em; }
 .in__name .ln b { display: block; font-weight: 800; }
 .in__portrait { position: absolute; z-index: 2; right: clamp(-24px, -0.5vw, 10px); bottom: -3%; width: clamp(240px, min(31vw, 54svh), 520px); aspect-ratio: 1; pointer-events: none; }
@@ -70,13 +70,13 @@ html[data-tone='dark'] .sbtn--solid { background: #F4EFE5; color: #111; border-c
 @media (max-width: 899px) { .wh__frame { max-width: 360px; justify-self: start; max-height: 52svh; } }
 
 /* 02 EDUCATION ------------------------------------------------ */
-.ed { width: 100%; max-width: var(--maxw); margin: 0 auto; display: grid; gap: 38px; position: relative; color: #fff; }
-.sc-education { color: #fff; }
+.ed { width: 100%; max-width: var(--maxw); margin: 0 auto; display: grid; gap: 38px; position: relative; color: #F4EFE5; }
+.sc-education { color: #F4EFE5; }
 .ed__head .big { max-width: 16ch; }
 .ed__rows { display: grid; }
-.ed__row { display: grid; grid-template-columns: 1fr; gap: 6px 24px; padding: 22px 0; border-top: 1.5px solid rgba(255,255,255,.45); align-items: center; }
+.ed__row { display: grid; grid-template-columns: 1fr; gap: 6px 24px; padding: 22px 0; border-top: 1px solid rgba(244,239,229,.22); align-items: center; }
 @media (min-width: 800px) { .ed__row { grid-template-columns: 210px 1fr 76px 190px; } }
-.ed__year { font-size: clamp(15px, 1.4vw, 20px); font-weight: 600; letter-spacing: .02em; }
+.ed__year { font-size: clamp(15px, 1.4vw, 20px); font-weight: 600; letter-spacing: .02em; color: #FF5A62; }
 .ed__main h3 { font-size: clamp(26px, 3.4vw, 54px); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
 .ed__main p { margin-top: 6px; opacity: .85; font-size: clamp(14px, 1.2vw, 17px); }
 .ed__logo { width: 64px; height: 64px; border-radius: 14px; background: #fff; display: grid; place-items: center; overflow: hidden; }
@@ -84,7 +84,7 @@ html[data-tone='dark'] .sbtn--solid { background: #F4EFE5; color: #111; border-c
 .ed__logo b { color: var(--red); font-size: 16px; }
 .ed__res { font: 600 clamp(15px, 1.4vw, 20px)/1.2 var(--f-mono); text-align: left; }
 @media (min-width: 800px) { .ed__res { text-align: right; } }
-.ed__line { position: absolute; left: 0; right: 0; bottom: -14px; height: 3px; background: #fff; transform-origin: left; }
+.ed__line { position: absolute; left: 0; right: 0; bottom: -14px; height: 3px; background: var(--red); transform-origin: left; }
 
 /* 03 JOURNEY -------------------------------------------------- */
 .sc-journey { background: transparent; }

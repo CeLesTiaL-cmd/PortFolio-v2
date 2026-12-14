@@ -2,4 +2,3 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /old/
-Sitemap: https://anik.is-a.dev/sitemap.xml

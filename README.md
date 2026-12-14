@@ -5,7 +5,7 @@ Vanilla JS (ES modules) · Vite · GSAP/ScrollTrigger (story only, lazy-loaded) 
 
 - **Setup A→Z (Banglish):** [docs/SETUP_BANGLA.md](docs/SETUP_BANGLA.md)
 - `npm install && npm run dev` → site `localhost:5173`, admin `localhost:5173/admin.html`
-- `npm run build` → `dist/` (static, any host). Deploy: `.github/workflows/deploy.yml` (GitHub Pages, keeps `anik.is-a.dev`).
+- `npm run build` → `dist/` (static, any host). Deploy: `.github/workflows/deploy.yml` (GitHub Pages, own repo, no custom domain claimed).
 - Original single-file site is preserved in `legacy/`.
 
 ## Structure

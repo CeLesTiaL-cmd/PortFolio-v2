@@ -19,7 +19,7 @@ gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 const TONES = {
-  intro: ['#F4EFE5', 'light'], who: ['#F4EFE5', 'light'], education: ['#E50914', 'dark'],
+  intro: ['#F4EFE5', 'light'], who: ['#F4EFE5', 'light'], education: ['#111111', 'dark'],
   journey: ['#08090D', 'dark'], products: ['#08090D', 'dark'], achievements: ['#F4EFE5', 'light'],
   now: ['#151515', 'dark'], ending: ['#F4EFE5', 'light'], custom: ['#F4EFE5', 'light'],
 };
