@@ -42,7 +42,7 @@ def run(p, vw, vh, touch, label):
     pg.evaluate("location.hash='#p-stacks'"); pg.wait_for_timeout(900)
     check(f'[{label}] project detail renders', 'stacks' in pg.inner_text('#v-project h1').lower())
     pg.screenshot(path=f'shots/{label}_detail.png', full_page=True)
-    for v in ['about', 'skills', 'education', 'achievements', 'contact']:
+    for v in ['about', 'skills', 'achievements', 'contact']:
         pg.evaluate(f"location.hash='#{v}'"); pg.wait_for_timeout(700)
         check(f'[{label}] view {v}', pg.evaluate(f"document.getElementById('v-{v}').classList.contains('on')"))
         ov = pg.evaluate("document.documentElement.scrollWidth - innerWidth")

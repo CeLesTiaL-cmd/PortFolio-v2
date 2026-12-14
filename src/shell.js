@@ -5,7 +5,7 @@ import { SVG, ico } from './lib/icons.js';
 import { getTheme, toggleTheme, themeIcon, themeLabel, onTheme } from './lib/theme.js';
 import { getContent } from './lib/content.js';
 
-export const SECTIONS = ['home', 'about', 'skills', 'projects', 'education', 'achievements', 'contact'];
+export const SECTIONS = ['home', 'about', 'skills', 'projects', 'achievements', 'contact'];
 let api = {};
 let lastFocus = null;
 let active = 'home';
@@ -67,6 +67,7 @@ function render() {
             ? `<button type="button" class="btn btn--ghost btn--sm" id="menu-skip">${esc(t('story_skip'))}</button>`
             : `<button type="button" class="btn btn--ghost btn--sm" id="menu-replay">${esc(t('story_replay'))}</button>`}
           <a class="btn btn--ghost btn--sm" href="./admin.html">${esc(t('admin'))}</a>
+          <a class="btn btn--ghost btn--sm" href="./old/">${esc(t('old_site'))}</a>
         </div>
         <div class="menu__soc">${c.socials.map((s) => `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.label)}">${ico(s.icon)}</a>`).join('')}</div>
       </div>

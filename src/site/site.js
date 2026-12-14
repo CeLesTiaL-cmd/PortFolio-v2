@@ -7,7 +7,7 @@ import { observeReveals, initMagnetic } from '../lib/fx.js';
 import { setActiveNav, closeMenu } from '../shell.js';
 import { initContact } from './contact.js';
 
-const NAV = ['home', 'about', 'skills', 'projects', 'education', 'achievements', 'contact'];
+const NAV = ['home', 'about', 'skills', 'projects', 'achievements', 'contact'];
 let tickTimer = 0;
 let current = null;
 
@@ -154,18 +154,6 @@ function projectDetail(c, p) {
   </div></section>`;
 }
 
-function education(c) {
-  return `<section class="view" id="v-education" aria-label="${esc(t('nav_education'))}"><div class="wrap">
-    <header class="sec-head">${title('edu_title')}<p>${esc(t('edu_sub'))}</p></header>
-    <div class="edu">${c.education.map((e, i) => `<article class="ecard rv" style="--d:${i * 80}ms">
-      <span class="ecard__year">${esc(L(e.period))}</span>
-      <div class="ecard__logo">${e.logo ? `<img src="${esc(mediaUrl(e.logo))}" alt="" loading="lazy" width="84" height="84">` : `<b>${esc(e.code || '')}</b>`}</div>
-      <div><span class="kicker">${esc(L(e.level))}</span><h3>${esc(L(e.institution))}</h3><p>${esc(L(e.description))}</p>
-        ${LA(e.courses).length ? `<div class="chips">${LA(e.courses).map((x) => `<span class="chip">${esc(x)}</span>`).join('')}</div>` : ''}
-        ${safeUrl(mediaUrl(e.certificate)) ? `<p style="margin-top:12px"><a class="btn btn--sm btn--ghost" href="${esc(mediaUrl(e.certificate))}" target="_blank" rel="noopener noreferrer">${esc(t('certificate'))}</a></p>` : ''}</div>
-      <span class="ecard__res">${esc(L(e.result))}</span></article>`).join('')}</div></div></section>`;
-}
-
 function achievements(c) {
   const fmt = (p) => { const m = /^(\d{4})-(\d{2})$/.exec(p || ''); return m ? new Intl.DateTimeFormat(locale(), { month: 'short', year: 'numeric' }).format(new Date(+m[1], +m[2] - 1, 1)) : digits(p || ''); };
   return `<section class="view" id="v-achievements" aria-label="${esc(t('nav_achievements'))}"><div class="wrap">
@@ -198,7 +186,7 @@ function contact(c) {
 export function renderSite() {
   const c = getContent();
   const host = $('#site');
-  host.innerHTML = [home(c), about(c), skills(c), projects(c), '<section class="view" id="v-project"></section>', education(c), achievements(c), contact(c)].join('')
+  host.innerHTML = [home(c), about(c), skills(c), projects(c), '<section class="view" id="v-project"></section>', achievements(c), contact(c)].join('')
     + `<footer class="foot"><div class="wrap"><span>${esc(c.profile.location || '')}</span><span>© ${new Date().getFullYear()} ${esc(c.profile.name || '')} · ${esc(t('rights'))}</span></div></footer>`;
   initContact(c);
   route(true);
@@ -209,7 +197,7 @@ const routeName = () => decodeURIComponent(location.hash.slice(1)) || 'home';
 export function route(silent = false) {
   const c = getContent();
   let n = routeName();
-  if (n === 'journey') n = 'about';
+  if (n === 'journey' || n === 'education') n = 'about';
   let view = n;
   if (n.startsWith('p-')) {
     const p = c.projects.find((x) => 'p-' + x.slug === n);
