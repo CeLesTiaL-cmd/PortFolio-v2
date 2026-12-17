@@ -24,6 +24,7 @@ Supabase **na** boshale-o website kaj korbe (original content dekhabe); Supabase
 2. Ei project-er `supabase/migrations/0001_schema.sql` file-ta open kore **puro content copy → paste → Run** (neeche-dike green "Success").
 3. Ekdom ekhabei `0002_rls.sql` (security rules) → Run.
 4. Tarpor `0003_storage.sql` (image bucket) → Run.
+5. Shesh-e **`0005_notes.sql`** (Notes/blog-er table) → Run. (`0004` ekhon na, oita Part 3-e korben.)
 
 ## PART 3 — Nijeke Admin banano
 
@@ -55,7 +56,8 @@ Browser-e **http://localhost:5173** (website) ar **http://localhost:5173/admin.h
 
 1. `/admin.html` e Part 3-er email/password diye Sign in.
 2. Left menu → **Import starter content** → button click. Eta apnar ager portfolio-r shob content (projects, skills, education, achievements, story) database-e dhukiye dey.
-3. Ekhon **Projects** e giye kono project edit korun → Save. Website refresh korle (ekbar-e dekha jay; cache thakle ek-duibar refresh) update dekhben.
+3. **Notes (blog)** menu theke notun note likhte paren (Markdown: `## heading`, `**bold**`, `- list`). Published tick dile website-er Notes page-e dekhabe.
+4. Ekhon **Projects** e giye kono project edit korun → Save. Website refresh korle (ekbar-e dekha jay; cache thakle ek-duibar refresh) update dekhben.
 4. Image upload: project edit page-e *Cover image → Choose file* (max 5MB, JPG/PNG/WebP/GIF).
 5. Draft/Published: list-er pill-e click korle toggle hoy. **Draft** content website-e dekha jay na.
 

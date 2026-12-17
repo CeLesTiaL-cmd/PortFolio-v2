@@ -1092,5 +1092,31 @@
    "enabled": true,
    "sort_order": 70
   }
+ ],
+ "notes": [
+  {
+   "slug": "how-this-notebook-is-built",
+   "published": true,
+   "sort_order": 0,
+   "published_at": "2026-12-16T09:00:00+06:00",
+   "tags": [
+    "meta",
+    "vite",
+    "supabase"
+   ],
+   "cover": null,
+   "title": {
+    "en": "How this notebook is built",
+    "bn": "এই নোটবুকটা যেভাবে বানানো"
+   },
+   "excerpt": {
+    "en": "A short tour of the stack behind this portfolio: static front end, content in Supabase, security in the database.",
+    "bn": "এই পোর্টফোলিওর পেছনের প্রযুক্তির ছোট পরিচিতি: স্ট্যাটিক ফ্রন্ট-এন্ড, Supabase-এ কনটেন্ট, আর নিরাপত্তা ডাটাবেসেই।"
+   },
+   "body": {
+    "en": "## The short version\n\nThe site is a static build made with **Vite** and plain JavaScript. The cinematic story uses GSAP and ScrollTrigger, and it is loaded only when it is needed.\n\n## Where the content lives\n\nProjects, skills, notes and the story chapters live in a Supabase database. The public site only reads published rows. If the database is unreachable, the site falls back to a bundled copy of the content, so it never shows a blank page.\n\n## Security\n\nThe browser only ever holds the public anon key. Writes are blocked by Row Level Security unless the signed-in user is listed in an admin table.\n\n- No admin sign-up page exists\n- Uploads are limited to images and PDFs, 5 MB\n- Every text is escaped before it reaches the page\n\nYou can edit or delete this note from the admin dashboard.",
+    "bn": "## সংক্ষেপে\n\nসাইটটা **Vite** আর সাধারণ JavaScript দিয়ে বানানো স্ট্যাটিক বিল্ড। সিনেমাটিক স্টোরিতে GSAP আর ScrollTrigger ব্যবহার হয়েছে, আর সেটা দরকার হলেই লোড হয়।\n\n## কনটেন্ট কোথায় থাকে\n\nপ্রজেক্ট, স্কিল, নোট আর স্টোরির অধ্যায় Supabase ডাটাবেসে থাকে। পাবলিক সাইট শুধু পাবলিশ করা সারি পড়ে। ডাটাবেসে ঢোকা না গেলে সাইট নিজের ভেতরের কপি দেখায়, তাই ফাঁকা পেজ দেখায় না।\n\n## নিরাপত্তা\n\nব্রাউজারে শুধু পাবলিক anon key থাকে। অ্যাডমিন তালিকায় না থাকলে Row Level Security লেখা আটকে দেয়।\n\n- অ্যাডমিন সাইন-আপের কোনো পেজ নেই\n- আপলোড শুধু ছবি আর PDF, সর্বোচ্চ ৫ MB\n- প্রতিটা লেখা পেজে ঢোকার আগে নিরাপদ করা হয়\n\nঅ্যাডমিন ড্যাশবোর্ড থেকে এই নোট এডিট বা মুছে ফেলতে পারবেন।"
+   }
+  }
  ]
 }

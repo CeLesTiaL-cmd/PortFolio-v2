@@ -73,7 +73,7 @@ export function buildForm(fields, row, ctx) {
       }
       case 'bitext': case 'bitextarea': {
         const mk = (lang) => {
-          const el = f.type === 'bitext' ? h('input', { type: 'text', maxlength: 500 }) : h('textarea', { rows: 4, maxlength: 4000 });
+          const el = f.type === 'bitext' ? h('input', { type: 'text', maxlength: 500 }) : h('textarea', { rows: f.rows || 4, maxlength: 20000 });
           el.value = v?.[lang] ?? ''; el.setAttribute('aria-label', `${f.label} (${lang === 'en' ? 'English' : 'বাংলা'})`); if (lang === 'bn') el.setAttribute('lang', 'bn'); return el;
         };
         const en = mk('en'), bn = mk('bn');

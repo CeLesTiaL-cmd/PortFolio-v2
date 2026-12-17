@@ -1,6 +1,6 @@
 # Anik Biswas — Portfolio
 
-Cinematic first-visit story + premium normal portfolio + Supabase-backed admin dashboard.
+Engineering-notebook design (graph paper, margin notes, index tabs) + cinematic first-visit story + Supabase-backed admin dashboard (projects, notes/blog, story, profile...).
 Vanilla JS (ES modules) · Vite · GSAP/ScrollTrigger (story only, lazy-loaded) · Supabase (optional).
 
 - **Setup A→Z (Banglish):** [docs/SETUP_BANGLA.md](docs/SETUP_BANGLA.md)

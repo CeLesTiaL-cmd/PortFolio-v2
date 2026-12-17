@@ -5,7 +5,9 @@ import { SVG, ico } from './lib/icons.js';
 import { getTheme, toggleTheme, themeIcon, themeLabel, onTheme } from './lib/theme.js';
 import { getContent } from './lib/content.js';
 
-export const SECTIONS = ['home', 'about', 'skills', 'projects', 'achievements', 'contact'];
+const BASE = ['home', 'about', 'skills', 'projects', 'notes', 'achievements', 'contact'];
+/** The Notes tab only appears when at least one note is published. */
+export const sections = () => BASE.filter((s) => s !== 'notes' || getContent().notes.length);
 let api = {};
 let lastFocus = null;
 let active = 'home';
@@ -34,7 +36,6 @@ function render() {
       <span class="ticks" aria-hidden="true">${Array.from({ length: story.n }, (_, k) => `<i class="${k < story.i ? 'done' : k === story.i ? 'on' : ''}"></i>`).join('')}</span>
       <span class="bar__chapter">${esc(story.title)}</span>
     </div>
-    <nav class="bar__nav" aria-label="Primary">${SECTIONS.slice(1).map((s) => `<a href="#${s}" data-nav="${s}" class="${active === s ? 'on' : ''}" ${active === s ? 'aria-current="page"' : ''}>${esc(t('nav_' + s))}</a>`).join('')}</nav>
     <div class="seg" role="group" aria-label="${esc(t('lang'))}">
       <button type="button" data-lang="bn" aria-pressed="${lang === 'bn'}" lang="bn">বাংলা</button>
       <button type="button" data-lang="en" aria-pressed="${lang === 'en'}">EN</button>
@@ -42,7 +43,8 @@ function render() {
     <button type="button" class="skipbtn" id="skip-story" data-magnetic>${esc(t('story_skip'))} ${SVG.right.replace('<svg', '<svg width="16" height="16"')}</button>
     <button type="button" class="iconbtn" id="theme-btn" aria-label="${esc(themeLabel())}" title="${esc(themeLabel())}">${themeIcon()}</button>
     <button type="button" class="iconbtn" id="menu-btn" aria-label="${esc(t('menu'))}" aria-haspopup="dialog" aria-expanded="${isOpen()}" aria-controls="menu">${SVG.dots}</button>
-  </header>`;
+  </header>
+  <nav class="tabs" aria-label="${esc(t('menu_sections'))}">${sections().map((s, i) => `<a href="#${s}" data-nav="${s}" class="${active === s ? 'on' : ''}" ${active === s ? 'aria-current="page"' : ''}><b>${String(i + 1).padStart(2, '0')}</b>${esc(t('nav_' + s))}</a>`).join('')}</nav>`;
 
   const c = getContent();
   $('#menu-root').innerHTML = `
@@ -52,7 +54,7 @@ function render() {
       <div class="menu__head"><span class="kicker">${esc(t('menu_sections'))}</span>
         <button type="button" class="iconbtn" id="menu-close" aria-label="${esc(t('menu_close'))}">${SVG.close}</button></div>
       <nav class="menu__links" aria-label="${esc(t('menu_sections'))}">
-        ${SECTIONS.map((s, i) => `<a href="#${s}" data-nav="${s}" style="--i:${i}" class="${active === s && mode === 'site' ? 'on' : ''}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(t('nav_' + s))}</a>`).join('')}
+        ${sections().map((s, i) => `<a href="#${s}" data-nav="${s}" style="--i:${i}" class="${active === s && mode === 'site' ? 'on' : ''}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(t('nav_' + s))}</a>`).join('')}
       </nav>
       <div class="menu__foot">
         <div class="menu__row">
@@ -120,7 +122,7 @@ function trapTab(e) {
 export const refreshShell = render;
 export function setActiveNav(name) {
   active = name;
-  $$('.bar__nav a').forEach((a) => { const on = a.dataset.nav === name; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+  $$('.tabs a').forEach((a) => { const on = a.dataset.nav === name; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
   $$('.menu__links a').forEach((a) => a.classList.toggle('on', a.dataset.nav === name && document.documentElement.dataset.mode === 'site'));
 }
 /** Story HUD: update the chapter indicator without re-rendering the whole header. */

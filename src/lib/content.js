@@ -10,7 +10,7 @@ import { SUPABASE_URL, SUPABASE_KEY, hasSupabase } from './config.js';
 import { store } from './util.js';
 
 const CACHE_KEY = 'pf_content_v1';
-const TABLES = ['profile', 'site_settings', 'social_links', 'skill_categories', 'skills', 'projects', 'project_images', 'education', 'achievements', 'story_chapters'];
+const TABLES = ['profile', 'site_settings', 'social_links', 'skill_categories', 'skills', 'projects', 'project_images', 'education', 'achievements', 'story_chapters', 'notes'];
 
 export const SEED = seed;
 
@@ -90,7 +90,10 @@ function normalize(remote) {
   const achievements = (has('achievements') ? remote.achievements : seed.achievements).slice().sort(bySort);
   const chapters = (has('story_chapters') ? remote.story_chapters : seed.story_chapters).filter((c) => c.enabled !== false).sort(bySort);
 
-  return { profile, settings, socials, categories, skills, projects, education, achievements, chapters, source: remote ? 'remote' : 'seed' };
+  // notes: newest first. Empty remote table => bundled starter note
+  const notes = (has('notes') ? remote.notes : seed.notes || []).slice().sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
+
+  return { profile, settings, socials, categories, skills, projects, education, achievements, chapters, notes, source: remote ? 'remote' : 'seed' };
 }
 
 function readCache() {

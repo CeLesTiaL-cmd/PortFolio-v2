@@ -2,30 +2,32 @@
 import { $, $$, esc, safeUrl } from '../lib/util.js';
 import { t, L, LA, getLang, digits, locale } from '../lib/i18n.js';
 import { getContent, mediaUrl, mainProjects, otherProjects, portraitCut } from '../lib/content.js';
+import { renderMd } from '../lib/md.js';
 import { ico, SVG, brand } from '../lib/icons.js';
 import { observeReveals, initMagnetic } from '../lib/fx.js';
 import { setActiveNav, closeMenu } from '../shell.js';
 import { initContact } from './contact.js';
 
-const NAV = ['home', 'about', 'skills', 'projects', 'achievements', 'contact'];
+const NAV = ['home', 'about', 'skills', 'projects', 'notes', 'achievements', 'contact'];
 let tickTimer = 0;
 let current = null;
 
 const statusPill = (p) => `<span class="pill pill--${esc(p.status)}">${esc(t('status_' + p.status))}</span>`;
-const NUM = { about_title: 2, skills_title: 3, projects_title: 4, ach_title: 5, contact_title: 6 };
-/** Same top row as the home hero (mono meta line) + the same giant heading, so every page feels like one system. */
-const title = (key) => `<div class="hero__meta sec-meta"><span>${String(NUM[key] || 1).padStart(2, '0')} — ${esc(t(key))}</span><span>${esc(getContent().profile.location || '')}</span></div><h1>${esc(t(key))}<span class="dot">.</span></h1>`;
+const NUM = { about_title: 2, skills_title: 3, projects_title: 4, notes_title: 5, ach_title: 6, contact_title: 7 };
+/** Notebook page header: entry number + page + giant title. Same system on every page. */
+const title = (key, note = '') => `<div class="hero__meta sec-meta"><span>${esc(t('nb_entry'))} ${String(NUM[key] || 1).padStart(2, '0')}</span><span>${esc(t('nb_page'))} ${String(NUM[key] || 1).padStart(2, '0')} · ${new Date().getFullYear()}</span></div><h1>${esc(t(key))}<span class="dot">.</span></h1>${note ? `<p class="mnote mnote--head">↳ ${esc(note)}</p>` : ''}`;
 
 function cover(p) {
   return p.cover ? `<img src="${esc(mediaUrl(p.cover))}" alt="${esc(p.name)}" width="1400" height="760" loading="lazy" decoding="async">` : `<b aria-hidden="true">${esc(p.name[0] || '·')}</b>`;
 }
 
 function card(p, wide = false, i = 0) {
+  const fig = `${t('fig')} ${i + 1}`;
   return `<article class="pcard rv ${wide ? 'pcard--wide' : ''}" style="--d:${(i % 3) * 90}ms">
     <a class="pcard__link" href="#p-${esc(p.slug)}" aria-label="${esc(t('details'))}: ${esc(p.name)}"></a>
     <div class="pcard__media">${cover(p)}</div>
     <div class="pcard__body">
-      <div class="pcard__top">${statusPill(p)}<span class="mono kicker">${String(i + 1).padStart(2, '0')}</span></div>
+      <div class="pcard__top"><span class="mono kicker">${esc(fig)}</span>${statusPill(p)}</div>
       <h3>${esc(p.name)}</h3>
       <p>${esc(L(p.summary))}</p>
       <div class="chips">${(p.tech || []).map((x) => `<span class="chip">${esc(x)}</span>`).join('')}</div>
@@ -37,16 +39,16 @@ function card(p, wide = false, i = 0) {
   </article>`;
 }
 
-/* ---------- views ---------- */
 function home(c) {
   const p = c.profile, name = (p.name || '').toUpperCase().split(/\s+/);
   const feat = mainProjects(c).slice(0, 3);
   return `<section class="view" id="v-home" aria-label="${esc(t('nav_home'))}">
     <div class="hero" id="hero">
-      <div class="wrap hero__meta"><span>${esc(t('hero_based'))} ${esc(p.location || '')}</span><span>${new Date().getFullYear()}</span></div>
+      <div class="wrap hero__meta"><span>${esc(t('nb_book'))} · ${esc(t('nb_no'))} 01</span><span>${esc(t('hero_based'))} ${esc(p.location || '')} · ${new Date().getFullYear()}</span></div>
       <div class="wrap hero__stage">
         <h1 class="hero__name display" aria-label="${esc(p.name)}">${name.map((n) => `<span><b>${esc(n)}</b></span>`).join('')}</h1>
         <div class="hero__portrait"><img src="${esc(portraitCut(p))}" alt="${esc(p.name)}" width="900" height="900" fetchpriority="high"></div>
+        <p class="mnote hero__note" aria-hidden="true">${esc(t('mn_author'))}<svg viewBox="0 0 90 60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6C30 2 60 14 80 46"/><path d="M68 42l12 5 1-13"/></svg></p>
       </div>
       <div class="wrap hero__foot">
         <ul class="hero__roles">${LA(p.roles).map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
@@ -59,6 +61,8 @@ function home(c) {
           <a class="btn btn--ghost" href="#contact">${esc(t('hero_cta_contact'))}</a>
         </div>
       </div>
+      <div class="wrap idx"><span class="kicker">${esc(t('idx_title'))}</span>
+        <ul>${[[mainProjects(c).length, 'idx_exp'], [c.achievements.length, 'idx_miles'], [c.skills.length, 'idx_tools'], [c.notes.length, 'idx_notes']].filter((x) => x[0]).map(([n, k]) => `<li><b>${digits(String(n).padStart(2, '0'))}</b> ${esc(t(k))}</li>`).join('')}</ul></div>
       <div class="wrap" style="padding-top:22px"><nav class="soc" aria-label="${esc(t('find_me'))}">${c.socials.map((s) => {
         const b = brand(s.icon).color;
         return `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.label)}" style="--c:${b || 'var(--text)'};--t:${b ? '#fff' : 'var(--bg)'}">${ico(s.icon)}<span>${esc(s.label)}</span></a>`;
@@ -106,7 +110,7 @@ function tick() {
 
 function skills(c) {
   return `<section class="view" id="v-skills" aria-label="${esc(t('nav_skills'))}"><div class="wrap">
-    <header class="sec-head">${title('skills_title')}<p>${esc(t('skills_sub'))}</p></header>
+    <header class="sec-head">${title('skills_title', t('mn_tools'))}<p>${esc(t('skills_sub'))}</p></header>
     <div class="skill-groups">${c.categories.map((cat, gi) => {
       const items = c.skills.filter((s) => s.category === cat.key);
       if (!items.length) return '';
@@ -137,7 +141,7 @@ function projectDetail(c, p) {
   return `<section class="view" id="v-project"><div class="wrap">
     <a class="back" href="#projects">${SVG.left}${esc(t('back'))}</a>
     <header class="pd__head">${statusPill(p)}<h1>${esc(p.name)}</h1><p>${esc(L(p.summary))}</p></header>
-    ${p.cover ? `<div class="device rv"><div class="device__bar"><i></i><i></i><i></i><span>${esc(host(p.live_url || p.github_url || ''))}</span></div><img src="${esc(mediaUrl(p.cover))}" alt="${esc(p.name)}" width="1400" height="760"></div>` : ''}
+    ${p.cover ? `<p class="mono kicker" style="margin-bottom:10px">${esc(t('fig'))} ${Math.max(1, i + 1)} — ${esc(p.name)}</p><div class="device rv"><div class="device__bar"><i></i><i></i><i></i><span>${esc(host(p.live_url || p.github_url || ''))}</span></div><img src="${esc(mediaUrl(p.cover))}" alt="${esc(p.name)}" width="1400" height="760"></div>` : ''}
     <div class="pd__grid">
       <div>
         ${block('overview', L(p.description) ? `<p>${esc(L(p.description))}</p>` : '')}
@@ -156,10 +160,35 @@ function projectDetail(c, p) {
   </div></section>`;
 }
 
+const readMin = (txt) => Math.max(1, Math.round(String(txt || '').split(/\s+/).length / 200));
+const noteDate = (d) => { const x = new Date(d); return isNaN(x) ? '' : new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'short', year: 'numeric' }).format(x); };
+
+function notes(c) {
+  return `<section class="view" id="v-notes" aria-label="${esc(t('nav_notes'))}"><div class="wrap">
+    <header class="sec-head">${title('notes_title', t('mn_notes'))}<p>${esc(t('notes_sub'))}</p></header>
+    ${c.notes.length ? `<ol class="nlist">${c.notes.map((n, i) => `<li class="rv" style="--d:${i * 70}ms"><a href="#n-${esc(n.slug)}">
+      <time class="mono">${esc(noteDate(n.published_at))}</time>
+      <div><h3>${esc(L(n.title))}</h3><p>${esc(L(n.excerpt))}</p>${(n.tags || []).length ? `<div class="chips">${n.tags.map((x) => `<span class="chip">${esc(x)}</span>`).join('')}</div>` : ''}</div>
+      <span class="nlist__go" aria-hidden="true">${SVG.arrow}</span></a></li>`).join('')}</ol>` : `<p class="state">${esc(t('notes_empty'))}</p>`}
+  </div></section>`;
+}
+
+function noteDetail(c, n) {
+  const body = L(n.body);
+  return `<section class="view" id="v-note"><div class="wrap">
+    <a class="back" href="#notes">${SVG.left}${esc(t('note_back'))}</a>
+    <article class="note">
+      <header class="pd__head"><div class="mono kicker">${esc(noteDate(n.published_at))} · ${digits(readMin(body))} ${esc(t('note_min'))}</div><h1 class="note__title">${esc(L(n.title))}</h1>
+        ${L(n.excerpt) ? `<p>${esc(L(n.excerpt))}</p>` : ''}${(n.tags || []).length ? `<div class="chips">${n.tags.map((x) => `<span class="chip">${esc(x)}</span>`).join('')}</div>` : ''}</header>
+      ${n.cover ? `<figure class="note__cover"><img src="${esc(mediaUrl(n.cover))}" alt="" loading="lazy"></figure>` : ''}
+      <div class="prose">${renderMd(body)}</div>
+    </article></div></section>`;
+}
+
 function achievements(c) {
   const fmt = (p) => { const m = /^(\d{4})-(\d{2})$/.exec(p || ''); return m ? new Intl.DateTimeFormat(locale(), { month: 'short', year: 'numeric' }).format(new Date(+m[1], +m[2] - 1, 1)) : digits(p || ''); };
   return `<section class="view" id="v-achievements" aria-label="${esc(t('nav_achievements'))}"><div class="wrap">
-    <header class="sec-head">${title('ach_title')}<p>${esc(t('ach_sub'))}</p></header>
+    <header class="sec-head">${title('ach_title', t('mn_log'))}<p>${esc(t('ach_sub'))}</p></header>
     <ol class="timeline">${c.achievements.map((a) => `<li class="rv"><time>${esc(fmt(a.period))}</time><div><h3>${esc(L(a.title))}</h3><ul>${LA(a.details).map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
       ${a.certificate ? `<p style="margin-top:12px"><a class="btn btn--sm btn--ghost" href="${esc(mediaUrl(a.certificate))}" target="_blank" rel="noopener noreferrer">${esc(t('certificate'))}</a></p>` : ''}</div></li>`).join('')}</ol></div></section>`;
 }
@@ -167,7 +196,7 @@ function achievements(c) {
 function contact(c) {
   const mail = c.settings.contact_email;
   return `<section class="view" id="v-contact" aria-label="${esc(t('nav_contact'))}"><div class="wrap">
-    <header class="sec-head">${title('contact_title')}<p>${esc(t('contact_sub'))}</p></header>
+    <header class="sec-head">${title('contact_title', t('mn_form'))}<p>${esc(t('contact_sub'))}</p></header>
     <div class="contact">
       <form class="form" id="contact-form" novalidate>
         <div class="field"><label for="f-name">${esc(t('f_name'))}</label><input id="f-name" name="name" autocomplete="name" required maxlength="120"><span class="err" data-err="name" role="alert"></span></div>
@@ -188,7 +217,7 @@ function contact(c) {
 export function renderSite() {
   const c = getContent();
   const host = $('#site');
-  host.innerHTML = [home(c), about(c), skills(c), projects(c), '<section class="view" id="v-project"></section>', achievements(c), contact(c)].join('')
+  host.innerHTML = [home(c), about(c), skills(c), projects(c), '<section class="view" id="v-project"></section>', notes(c), '<section class="view" id="v-note"></section>', achievements(c), contact(c)].join('')
     + `<footer class="foot"><div class="wrap"><span>${esc(c.profile.location || '')}</span><span>© ${new Date().getFullYear()} ${esc(c.profile.name || '')} · ${esc(t('rights'))}</span></div></footer>`;
   initContact(c);
   route(true);
@@ -204,7 +233,11 @@ export function route(silent = false) {
   if (n.startsWith('p-')) {
     const p = c.projects.find((x) => 'p-' + x.slug === n);
     if (p) view = 'project'; else view = 'projects';
-  } else if (!NAV.includes(n)) view = 'home';
+  } else if (!NAV.includes(n) && !n.startsWith('n-')) view = 'home';
+  if (n.startsWith('n-')) {
+    const nt = c.notes.find((x) => 'n-' + x.slug === n);
+    if (nt) { view = 'note'; const old = $('#v-note'); const was = old.classList.contains('on'); old.outerHTML = noteDetail(c, nt); if (was) $('#v-note').classList.add('on'); } else view = 'notes';
+  } else if (n === 'notes' && !c.notes.length) view = 'home';
   if (view === 'project') {
     const p = c.projects.find((x) => 'p-' + x.slug === n);
     const old = $('#v-project'); const wasOn = old.classList.contains('on');
@@ -214,7 +247,7 @@ export function route(silent = false) {
   const next = $('#v-' + view); if (!next) return;
   const now = $('.view.on');
   closeMenu(false);
-  setActiveNav(view === 'project' ? 'projects' : view);
+  setActiveNav(view === 'project' ? 'projects' : view === 'note' ? 'notes' : view);
   const show = () => {
     $$('.view').forEach((v) => v.classList.remove('on', 'leave'));
     next.classList.add('on');
@@ -231,7 +264,12 @@ export function route(silent = false) {
 function pageTitle(view, n, c) {
   const base = 'Anik Biswas';
   if (view === 'home') return c.settings.site_title || `${base} | Full-stack Developer & Competitive Programmer`;
+  if (n.startsWith('n-')) {
+    const nt = c.notes.find((x) => 'n-' + x.slug === n);
+    if (nt) { view = 'note'; const old = $('#v-note'); const was = old.classList.contains('on'); old.outerHTML = noteDetail(c, nt); if (was) $('#v-note').classList.add('on'); } else view = 'notes';
+  } else if (n === 'notes' && !c.notes.length) view = 'home';
   if (view === 'project') { const p = c.projects.find((x) => 'p-' + x.slug === n); return `${p?.name || 'Project'} | ${base}`; }
+  if (view === 'note') { const x = c.notes.find((m) => 'n-' + m.slug === n); return `${x ? L(x.title) : 'Note'} | ${base}`; }
   return `${t('nav_' + view)} | ${base}`;
 }
 export const currentView = () => current;

@@ -39,10 +39,12 @@ def run(p, vw, vh, touch, label):
     pg.click('.menu__links a[data-nav=projects]'); pg.wait_for_timeout(900)
     check(f'[{label}] menu -> projects', pg.evaluate("location.hash") == '#projects' and pg.evaluate("document.getElementById('v-projects').classList.contains('on')"))
     pg.screenshot(path=f'shots/{label}_projects.png')
+    pg.evaluate("location.hash='#n-how-this-notebook-is-built'"); pg.wait_for_timeout(900)
+    check(f'[{label}] note detail renders', 'notebook' in pg.inner_text('#v-note h1').lower() and pg.locator('#v-note .prose h2').count() >= 2)
     pg.evaluate("location.hash='#p-stacks'"); pg.wait_for_timeout(900)
     check(f'[{label}] project detail renders', 'stacks' in pg.inner_text('#v-project h1').lower())
     pg.screenshot(path=f'shots/{label}_detail.png', full_page=True)
-    for v in ['about', 'skills', 'achievements', 'contact']:
+    for v in ['about', 'skills', 'notes', 'achievements', 'contact']:
         pg.evaluate(f"location.hash='#{v}'"); pg.wait_for_timeout(700)
         check(f'[{label}] view {v}', pg.evaluate(f"document.getElementById('v-{v}').classList.contains('on')"))
         ov = pg.evaluate("document.documentElement.scrollWidth - innerWidth")

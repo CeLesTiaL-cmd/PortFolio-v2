@@ -84,7 +84,7 @@ async function enter(u) {
 
 /* ------------------------------------------------------------------ shell + routing */
 const NAV = [
-  ['dashboard', 'Dashboard'], ['projects', 'Projects'], ['story_chapters', 'Story chapters'], ['profile', 'About / profile'],
+  ['dashboard', 'Dashboard'], ['projects', 'Projects'], ['notes', 'Notes (blog)'], ['story_chapters', 'Story chapters'], ['profile', 'About / profile'],
   ['skills', 'Skills'], ['skill_categories', 'Skill categories'], ['education', 'Education'], ['achievements', 'Achievements'],
   ['social_links', 'Social links'], ['settings', 'Website settings'], ['import', 'Import starter content'],
 ];
@@ -117,7 +117,7 @@ async function route() {
 
 /* ------------------------------------------------------------------ dashboard */
 async function dashboard() {
-  const tables = ['projects', 'skills', 'education', 'achievements', 'story_chapters'];
+  const tables = ['projects', 'skills', 'education', 'achievements', 'story_chapters', 'notes'];
   const res = await Promise.all(tables.map((t) => sb.from(t).select('*').order('updated_at', { ascending: false })));
   const by = Object.fromEntries(tables.map((t, i) => [t, res[i].data || []]));
   const stat = (n, label, sub) => h('div', { class: 'stat' }, h('b', {}, String(n)), h('span', {}, label), sub ? h('small', {}, sub) : null);
@@ -128,7 +128,7 @@ async function dashboard() {
     h('div', { class: 'stats' },
       stat(p.length, 'Projects', `${p.filter((x) => x.published).length} published · ${p.filter((x) => !x.published).length} draft`),
       stat(ch.filter((x) => x.enabled).length, 'Story chapters enabled', `of ${ch.length}`),
-      stat(by.skills.length, 'Skills'), stat(by.education.length, 'Education entries'), stat(by.achievements.length, 'Achievements')),
+      stat(by.skills.length, 'Skills'), stat(by.notes.length, 'Notes', `${by.notes.filter((x) => x.published).length} published`), stat(by.education.length, 'Education entries'), stat(by.achievements.length, 'Achievements')),
     !p.length && !ch.length ? h('div', { class: 'card note' }, h('b', {}, 'Your database is empty. '), h('a', { href: '#import' }, 'Import the starter content'), ' (your existing portfolio data) to begin editing.') : null,
     h('h2', {}, 'Recent updates'),
     recent.length ? h('ul', { class: 'rows' }, ...recent.map(({ t, r }) => h('li', {}, h('span', {}, ENTITIES[t].label(r, ctx()) || '(untitled)'), h('span', { class: 'hint' }, `${ENTITIES[t].title} · ${new Date(r.updated_at).toLocaleString()}`)))) : h('p', { class: 'hint' }, 'Nothing yet.'));
@@ -261,6 +261,7 @@ async function importer() {
       if (await empty('projects')) { await q(sb.from('projects').insert(SEED.projects.map(({ gallery, ...p }) => p))); log('✓ projects'); } else log('– projects (exists)');
       if (await empty('education')) { await q(sb.from('education').insert(SEED.education)); log('✓ education'); } else log('– education (exists)');
       if (await empty('achievements')) { await q(sb.from('achievements').insert(SEED.achievements)); log('✓ achievements'); } else log('– achievements (exists)');
+      if (await empty('notes')) { await q(sb.from('notes').insert(SEED.notes || [])); log('✓ notes'); } else log('– notes (exists)');
       if (await empty('story_chapters')) { await q(sb.from('story_chapters').insert(SEED.story_chapters)); log('✓ story_chapters'); } else log('– story_chapters (exists)');
       log('\nDone. Open the website to see the live content.'); toast('Import complete');
     } catch (e) { log('✗ ' + e.message); err(e); } finally { go.disabled = false; }

@@ -22,7 +22,7 @@ with sync_playwright() as p:
     check('login works', pg.is_visible('.side'))
     pg.reload(); pg.wait_for_selector('.side',timeout=5000); check('session persists on refresh', True)
     pg.goto(BASE+'admin.html#import'); pg.wait_for_selector('text=Import starter content'); pg.click('button:has-text("Import starter content")'); pg.wait_for_timeout(1500)
-    log=pg.inner_text('.log'); check('starter import', '✓ projects' in log and '✓ story_chapters' in log and '✗' not in log, log.replace('\n',' | ')[:200])
+    log=pg.inner_text('.log'); check('starter import', '✓ projects' in log and '✓ story_chapters' in log and '✓ notes' in log and '✗' not in log, log.replace('\n',' | ')[:200])
     pg.goto(BASE+'admin.html#projects'); pg.wait_for_selector('.rows'); check('projects listed', pg.locator('.rows li').count()>=13, str(pg.locator('.rows li').count()))
     # create project
     pg.goto(BASE+'admin.html#projects/new'); pg.wait_for_selector('#f_name')
@@ -54,6 +54,15 @@ with sync_playwright() as p:
     pg.locator('.fld--bitextarea textarea').first.fill('EDITED ENDING LINE FROM ADMIN'); pg.click('button:has-text("Save")'); pg.wait_for_timeout(800)
     st=ctx.new_page(); st.goto(BASE); st.wait_for_timeout(2500); st.evaluate("localStorage.removeItem('story_done')"); st.reload(); st.wait_for_timeout(3000)
     check('story chapter edit appears in story', 'EDITED ENDING LINE' in st.evaluate("document.querySelector('#sc-ending')?.textContent||''"))
+    # notes: create via admin, appears on public site
+    pg.goto(BASE+'admin.html#notes/new'); pg.wait_for_selector('#f_slug')
+    pg.locator('.fld--bitext input').first.fill('Admin Test Note'); pg.fill('#f_slug','admin-test-note')
+    pg.locator('.fld--bitextarea textarea').nth(2).fill('## Heading\n\nHello **world**'); pg.check('#f_published'); pg.click('button:has-text("Save")'); pg.wait_for_timeout(1200)
+    check('note created via admin', '#notes/' in pg.url and 'new' not in pg.url, pg.url)
+    nt=ctx.new_page(); nt.add_init_script("localStorage.setItem('story_done','1')"); nt.goto(BASE+'#notes'); nt.wait_for_timeout(2500)
+    check('public Notes page lists admin note', 'Admin Test Note' in nt.inner_text('#v-notes'))
+    nt.goto(BASE+'#n-admin-test-note'); nt.reload(); nt.wait_for_timeout(2000)
+    check('note body renders markdown', nt.locator('#v-note .prose strong').count()==1)
     # settings + profile save
     pg.goto(BASE+'admin.html#settings'); pg.wait_for_selector('#f_site_title'); pg.fill('#f_site_title','New Title'); pg.click('button:has-text("Save")'); pg.wait_for_timeout(600)
     check('settings save', pg.locator('#toast.show:not(.bad)').count()==1)

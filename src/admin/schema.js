@@ -84,6 +84,20 @@ export const ENTITIES = {
       { k: 'enabled', label: 'Enabled (show in story)', type: 'bool' },
     ],
   },
+  notes: {
+    table: 'notes', title: 'Notes (blog)', single: 'note', order: 'sort_order', publishKey: 'published',
+    label: (r) => r.title?.en || r.slug, sub: (r) => `${(r.published_at || '').slice(0, 10)} · /${r.slug}`, defaults: { published: false },
+    fields: [
+      BI('title', 'Title', { req: true }),
+      { k: 'slug', label: 'URL slug (a-z, 0-9, -)', type: 'slug', req: true },
+      { k: 'excerpt', label: 'Short summary (shown in the list)', type: 'bitextarea' },
+      { k: 'body', label: 'Body. Markdown: ## heading, **bold**, *italic*, `code`, - list, > quote, ``` code block, [text](https://link)', type: 'bitextarea', rows: 16 },
+      { k: 'tags', label: 'Tags (comma separated)', type: 'tags' },
+      { k: 'cover', label: 'Cover image (optional)', type: 'image', folder: 'notes' },
+      { k: 'published_at', label: 'Date (YYYY-MM-DD)', type: 'text', pattern: /^\d{4}-\d{2}-\d{2}/ },
+      { k: 'published', label: 'Published (visible on the website)', type: 'bool' },
+    ],
+  },
   social_links: {
     table: 'social_links', title: 'Social links', single: 'link', order: 'sort_order', publishKey: 'published',
     label: (r) => r.label, sub: (r) => r.url, defaults: { published: true },
