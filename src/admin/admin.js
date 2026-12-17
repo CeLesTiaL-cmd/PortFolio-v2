@@ -234,7 +234,7 @@ async function settings() {
   const form = buildForm(SETTINGS_FIELDS, cur, ctx());
   const save = h('button', { class: 'btn', type: 'button', on: { click: async () => {
     let p; try { p = form.read(); } catch (e) { return err(e); }
-    try { await q(sb.from('site_settings').upsert(Object.entries(p).map(([key, value]) => ({ key, value })))); toast('Saved ✓'); } catch (e) { err(e); }
+    try { await q(sb.from('site_settings').upsert(Object.entries(p).map(([key, value]) => ({ key, value: value ?? '' })))); toast('Saved ✓'); } catch (e) { err(e); }
   } } }, 'Save');
   main.replaceChildren(h('h1', {}, 'Website settings'), form.el, h('div', { class: 'actions' }, save));
 }
