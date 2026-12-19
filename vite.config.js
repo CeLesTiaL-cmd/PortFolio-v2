@@ -1,12 +1,12 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 
-// Canonical / Open-Graph URLs only appear when VITE_SITE_URL is set (e.g. https://anik.is-a.dev once this
-// version becomes the main site). Until then they are removed so nothing points at the wrong address.
+// Canonical / Open-Graph / share-card URLs. Default = this version's own domain; override with VITE_SITE_URL.
+// (Social platforms need ABSOLUTE urls for the share image, so these must be filled at build time.)
 const siteUrl = () => ({
   name: 'site-url',
   transformIndexHtml(html) {
-    const url = (process.env.VITE_SITE_URL || '').replace(/\/$/, '');
+    const url = (process.env.VITE_SITE_URL || 'https://anikbiswas.is-a.dev').replace(/\/$/, '');
     if (!url) return html.replace(/[ \t]*<(link|meta)[^>]*data-site[^>]*>\n?/g, '');
     return html.replace(/%SITE_URL%/g, url).replace(/ data-site/g, '');
   },
